@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}{{ social_meta.title }}{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <p class="eyebrow">Sign up · Share · Preview</p>
+    <h1>Campaigns</h1>
+    <p class="lead">Every campaign page carries Open Graph and Twitter Card tags, so a shared link turns into a rich preview card.</p>
+  </section>
+
+  <ul class="campaign-list">
+    {% for campaign in campaigns %}
+      <li>
+        <a class="campaign-card" href="{{ campaign.get_absolute_url }}">
+          <strong>{{ campaign.title }}</strong>
+          <span>{{ campaign.tagline }}</span>
+        </a>
+      </li>
+    {% empty %}
+      <li class="muted">No campaigns yet — add one in the <a href="{% url 'admin:index' %}">admin</a>.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

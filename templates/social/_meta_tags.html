@@ -1,0 +1,5 @@
+<meta name="description" content="{{ social_meta.description }}">
+<link rel="canonical" href="{{ social_meta.url }}">
+{% for tag in social_meta.tags %}
+<meta {{ tag.attr }}="{{ tag.key }}" content="{{ tag.content }}">
+{% endfor %}

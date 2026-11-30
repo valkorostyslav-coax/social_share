@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}You're in! · {{ campaign.title }}{% endblock %}
+
+{# Personal step: keep it out of search; og:url/canonical still point at the campaign page. #}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <p class="eyebrow">Step 2 · Share</p>
+    <h1>You're in, {{ name }}! 🎉</h1>
+    <p class="lead">Spread the word about <strong>{{ campaign.title }}</strong> — your friends will see a rich preview card.</p>
+  </section>
+
+  <section class="card">
+    {% include "social/_share_buttons.html" %}
+    <p class="muted small">Link being shared: <code>{{ share_url }}</code></p>
+  </section>
+
+  <p><a href="{{ campaign.get_absolute_url }}">← Back to the campaign</a></p>
+{% endblock %}

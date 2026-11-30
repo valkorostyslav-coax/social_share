@@ -1,0 +1,14 @@
+{# Plain links: they work without JavaScript. share.js only opens them in a popup. #}
+<div class="share">
+  {% for link in share_links %}
+    <a class="share-btn share-btn--{{ link.platform }}"
+       href="{{ link.url }}"
+       target="_blank"
+       rel="noopener noreferrer"
+       data-share-platform="{{ link.platform }}"
+       data-share-popup>
+      <span class="share-icon" aria-hidden="true"></span>
+      <span>Share on {{ link.label }}</span>
+    </a>
+  {% endfor %}
+</div>

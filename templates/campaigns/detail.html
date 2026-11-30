@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="hero">
+    <p class="eyebrow">{{ campaign.tagline }}</p>
+    <h1>{{ campaign.title }}</h1>
+    <p class="lead">{{ campaign.description }}</p>
+    <p class="muted">{{ signup_count }} {{ signup_count|pluralize:"person has,people have" }} signed up.</p>
+  </section>
+
+  <section class="card card--narrow" aria-labelledby="signup-title">
+    <h2 id="signup-title">Step 1 · Sign up</h2>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="field{% if field.errors %} field--error{% endif %}">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% for error in field.errors %}<p class="error">{{ error }}</p>{% endfor %}
+        </div>
+      {% endfor %}
+      <button type="submit" class="btn-primary">Count me in</button>
+    </form>
+  </section>
+
+  <section class="card preview" aria-labelledby="preview-title">
+    <h2 id="preview-title">What the preview card looks like</h2>
+    <div class="og-card">
+      <img src="{{ social_meta.image.url }}" width="{{ social_meta.image.width }}" height="{{ social_meta.image.height }}" alt="{{ social_meta.image.alt }}">
+      <div class="og-card__body">
+        <span class="og-card__domain">{{ request.get_host }}</span>
+        <strong>{{ social_meta.title }}</strong>
+        <span>{{ social_meta.description }}</span>
+      </div>
+    </div>
+  </section>
+{% endblock %}

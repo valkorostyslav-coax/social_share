@@ -1,0 +1,21 @@
+{% load static %}<!doctype html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ social_meta.title }} · {{ site_name }}{% endblock %}</title>
+  {% block robots %}{% endblock %}
+  {# Preview-card tags: server-rendered, because crawlers never run JavaScript. #}
+  {% include "social/_meta_tags.html" %}
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <script src="{% static 'js/share.js' %}" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{% url 'campaigns:home' %}"><span class="brand-mark"></span>{{ site_name }}</a>
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

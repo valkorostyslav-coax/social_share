@@ -1,0 +1,12 @@
+Django>=6.1,<6.2
+Pillow>=11
+whitenoise>=6.9
+django-stubs-ext>=6.1
+
+# Dev tools: tests, linting, type checking, security scan
+pytest>=8
+pytest-django>=4.9
+ruff>=0.15
+mypy>=1.15
+django-stubs>=6.1
+bandit>=1.8

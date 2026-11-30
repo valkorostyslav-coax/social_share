@@ -1,0 +1,35 @@
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["apps/*/migrations"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "S", "DJ", "SIM", "RUF", "PT"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/*" = ["S101", "S104", "S105", "S106"]
+# Django declarative class attributes (Meta.ordering, ModelAdmin.list_display, …) are not mutable defaults.
+"apps/*/models.py" = ["RUF012"]
+"apps/*/admin.py" = ["RUF012"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["mypy_django_plugin.main"]
+exclude = ["apps/.*/migrations/", "\\.venv/"]
+
+[[tool.mypy.overrides]]
+module = ["*.tests.*", "config.settings"]
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+
+[tool.django-stubs]
+django_settings_module = "config.settings"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+python_files = ["test_*.py"]
+addopts = "-q"
+
+[tool.bandit]
+exclude_dirs = [".venv", "apps/campaigns/tests", "apps/social/tests"]
